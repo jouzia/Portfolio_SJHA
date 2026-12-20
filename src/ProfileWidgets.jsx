@@ -87,7 +87,8 @@ export default function ProfileWidgets() {
           <p className="widget-foot">{apiState === "ready" ? "Fetched from the GitHub public API." : apiState === "limited" ? "GitHub API temporarily unavailable." : "Loading public GitHub profile…"}</p>
         </WidgetCard>
 
-        <WidgetCard title="Pixel Companion" eyebrow="02 / ANIMATED">
+        <WidgetCard title="Desk Companion Trio" eyebrow="02 / ANIMATED">
+          <img className="workbench-widget-image" src="/assets/workbench-scene.svg" alt="Animated SJAH coding desk with monitor, coffee and plant" />
           <div className="pixel-companion" aria-label="Animated blue pixel companion"><i /><i /><i /><i /><b /><span /></div>
           <p className="widget-copy">A tiny companion for the build process.</p>
         </WidgetCard>
