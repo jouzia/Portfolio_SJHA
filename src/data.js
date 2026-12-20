@@ -1,7 +1,7 @@
 export const profile = {
   name: "Shaik Jouzia Afreen H",
-  tagline: "AI · Software · Creative Technology",
-  statement: "I build intelligent products, experiments, and interfaces where technology meets imagination.",
+  tagline: "AI Engineer · Applied AI Research · Software",
+  statement: "I build and evaluate AI systems, develop practical software, and document what the evidence actually supports.",
   email: "jouziaafreenh@gmail.com",
   github: "https://github.com/jouzia",
   linkedin: "",
