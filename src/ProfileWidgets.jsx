@@ -11,6 +11,7 @@ const setupItems = [
   ["WakaTime Weekly Radar", "Connect a WakaTime API key to show verified coding time.", Timer],
   ["Spotify Live Vinyl", "Spotify OAuth is required for live track metadata.", Radio],
   ["Commit Streak Flame", "Accurate streak data requires authenticated contribution access.", Flame],
+  ["3D Contribution Skyline", "GitHub contribution history needs an authenticated data source before this can be rendered accurately.", Github],
 ];
 
 function timeAgo(value) {
@@ -113,7 +114,7 @@ export default function ProfileWidgets() {
         </WidgetCard>
 
         <WidgetCard title="Mini Bento Tiles" eyebrow="08 / WORK SNAPSHOT">
-          <div className="mini-bento"><div><strong>RAG</strong><span>ROBUSTNESS</span></div><div><strong>LLM</strong><span>ROUTING</span></div><div><strong>AI × WATER</strong><span>SUSTAINABILITY</span></div></div>
+          <div className="mini-bento"><div><strong>RAG</strong><span>ROBUSTNESS</span></div><div><strong>LLM</strong><span>ROUTING</span></div><div><strong>AI × WATER</strong><span>SUSTAINABILITY</span></div><div><strong>BUILD</strong><span>ENGINEERING</span></div></div>
         </WidgetCard>
 
         <WidgetCard title="Mechanical Keycap Rig" eyebrow="09 / KEYBOARD">
@@ -138,13 +139,8 @@ export default function ProfileWidgets() {
           <p className="widget-foot">Public GitHub events by weekday · not a measure of hours worked.</p>
         </WidgetCard>
 
-        <WidgetCard title="3D Repository Skyline" eyebrow="20 / REPOSITORY VISUAL">
-          <div className="repo-skyline"><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-          <p className="widget-foot">A visual marker for the public engineering portfolio, not a contribution-count chart.</p>
-        </WidgetCard>
-
         <WidgetCard title="Contribution Snake" eyebrow="19 / GITHUB ACTIVITY">
-          <div className="snake-preview"><span>↝</span><span>↝</span><span>↝</span><span>↝</span><span>↝</span><span>↝</span><span>↝</span></div>
+          <img className="snake-widget-image" src="https://raw.githubusercontent.com/jouzia/jouzia/output/github-snake-dark.svg" alt="Animated contribution snake based on public GitHub contributions" />
           <a className="widget-link" href="https://github.com/jouzia/jouzia#contributions" target="_blank" rel="noreferrer">VIEW CONTRIBUTION ANIMATION <ArrowUpRight size={13} /></a>
         </WidgetCard>
 
