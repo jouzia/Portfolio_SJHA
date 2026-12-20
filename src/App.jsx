@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { about, certifications, peakThought, profile, projects as staticProjects, skillRows } from "./data";
 import { supabase } from "./lib";
-import { signaturePaths } from "./signature";
+import ProfileWidgets from "./ProfileWidgets";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -96,7 +96,7 @@ function Nav() {
   const links = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["certifications", "Credentials"], ["contact", "Contact"]];
   return <>
     <nav className={`nav ${scrolled ? "nav-scrolled" : ""}`} aria-label="Primary navigation">
-      <button className="brand brand-button" onClick={() => scrollToSection("top")} aria-label="Back to top">jouzia<span>.</span></button>
+      <button className="brand brand-button" onClick={() => scrollToSection("top")} aria-label="Back to top"><img className="brand-emblem" src="/assets/sjah-emblem.webp" alt="" /><span className="brand-wordmark">SJAH<span>.</span></span></button>
       <div className="nav-links">{links.map(([id, label]) => <button key={id} className="nav-anchor" onClick={() => scrollToSection(id)}>{label}</button>)}</div>
       <div className="nav-right">
         <a className="nav-resume" href={profile.resume} target="_blank" rel="noreferrer">Resume <ArrowUpRight size={14} /></a>
@@ -122,7 +122,7 @@ function Hero() {
     <div className="hero-grid" />
     <div className="hero-noise" />
     <motion.div className="hero-content" style={{ y, opacity }}>
-      <Reveal><p className="hero-kicker">PROOF THAT I DO MORE THAN JUST CODE.</p></Reveal>
+      <Reveal><div className="hero-brand-lockup"><img src="/assets/sjah-emblem.webp" alt="SJAH gold monogram" /><span>SHAIK JOUZIA AFREEN H <i> / </i> SJAH</span></div><p className="hero-kicker">PROOF THAT I DO MORE THAN JUST CODE.</p></Reveal>
       <Reveal delay={0.08}><h1>Shaik Jouzia<br /><em>Afreen H</em></h1></Reveal>
       <Reveal delay={0.16}><p className="hero-sub">{profile.tagline}</p></Reveal>
       <Reveal delay={0.24}><p className="hero-copy">{profile.statement}</p></Reveal>
@@ -357,41 +357,10 @@ function Contact() {
   </section>;
 }
 
-function SignatureSignoff() {
-  const reduceMotion = useReducedMotion();
-  return <div className="footer-signature" aria-label="Handwritten signature">
-    <span className="footer-signature-label">SIGNED OFF</span>
-    <svg className="signature-art" viewBox="0 0 887 742" role="img" aria-labelledby="signature-title">
-      <title id="signature-title">Jouzia's handwritten signature</title>
-      {signaturePaths.map((segment, index) => <motion.path
-        key={index}
-        d={segment.d}
-        fill="#3B5BFF"
-        stroke="#3B5BFF"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{
-          pathLength: reduceMotion ? 1 : 0,
-          fillOpacity: reduceMotion ? 1 : 0,
-          opacity: reduceMotion ? 1 : 0.95
-        }}
-        whileInView={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{
-          pathLength: { duration: 1.05, delay: reduceMotion ? 0 : segment.delay, ease },
-          fillOpacity: { duration: 0.45, delay: reduceMotion ? 0 : segment.delay + 0.72, ease },
-          opacity: { duration: 0.2 }
-        }}
-      />)}
-    </svg>
-  </div>;
-}
-
 function Footer() {
   return <footer className="footer">
     <div className="wrap footer-inner">
-      <div><strong>jouzia<span>.</span></strong><p>AI · Software · Creative Technology</p></div>
+      <div className="footer-brand"><img src="/assets/sjah-emblem.webp" alt="SJAH brand emblem" /><div><strong>SJAH<span>.</span></strong><p>AI ENGINEERING · RESEARCH · SOFTWARE</p></div></div>
       <div className="footer-links">
         <button className="footer-top" onClick={() => scrollToSection("top")}>BACK TO TOP <ArrowUpRight size={13} /></button>
         <a href={profile.github} target="_blank" rel="noreferrer">GITHUB</a>
@@ -400,7 +369,6 @@ function Footer() {
       </div>
       <small>© {new Date().getFullYear()} Shaik Jouzia Afreen H</small>
     </div>
-    <SignatureSignoff />
   </footer>;
 }
 
@@ -409,5 +377,5 @@ export default function App() {
   const { projects, certifications } = usePortfolioContent();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><main><Hero /><About /><Skills /><Projects projects={projects} /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
+  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><main><Hero /><About /><Skills /><ProfileWidgets /><Projects projects={projects} /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
 }
