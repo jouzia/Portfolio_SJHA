@@ -78,7 +78,7 @@ export default function ProfileWidgets() {
       </div>
 
       <div className="profile-widget-grid">
-        <WidgetCard title="Live GitHub Stats" eyebrow="01 / PUBLIC API" className="widget-stats">
+        <WidgetCard title="Live GitHub Stats" eyebrow="13 / PUBLIC API" className="widget-stats">
           <div className="widget-stat-grid">
             <div><strong>{profile?.public_repos ?? "—"}</strong><span>PUBLIC REPOS</span></div>
             <div><strong>{profile?.followers ?? "—"}</strong><span>FOLLOWERS</span></div>
@@ -87,7 +87,7 @@ export default function ProfileWidgets() {
           <p className="widget-foot">{apiState === "ready" ? "Fetched from the GitHub public API." : apiState === "limited" ? "GitHub API temporarily unavailable." : "Loading public GitHub profile…"}</p>
         </WidgetCard>
 
-        <WidgetCard title="Desk Companion Trio" eyebrow="02 / ANIMATED">
+        <WidgetCard title="Desk Companion Trio" eyebrow="01 / ANIMATED">
           <img className="workbench-widget-image" src="/assets/workbench-scene.svg" alt="Animated SJAH coding desk with monitor, coffee and plant" />
           <div className="pixel-companion" aria-label="Animated blue pixel companion"><i /><i /><i /><i /><b /><span /></div>
           <p className="widget-copy">A tiny companion for the build process.</p>
@@ -151,7 +151,7 @@ export default function ProfileWidgets() {
           </div>
         </WidgetCard>
 
-        {setupItems.map(([title, description, Icon], index) => <WidgetCard key={title} title={title} eyebrow={`${[13, 15, 16, 17, 18, 21][index]} / CONNECTION REQUIRED`}>
+        {setupItems.map(([title, description, Icon], index) => <WidgetCard key={title} title={title} eyebrow={`${[2, 15, 16, 17, 18, 21, 20][index]} / CONNECTION REQUIRED`}>
           <div className="integration-placeholder"><Icon size={24} /><span>NOT CONNECTED</span><p>{description}</p></div>
         </WidgetCard>)}
       </div>
