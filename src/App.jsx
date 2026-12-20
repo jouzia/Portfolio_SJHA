@@ -361,23 +361,29 @@ function SignatureSignoff() {
   const reduceMotion = useReducedMotion();
   return <div className="footer-signature" aria-label="Handwritten signature">
     <span className="footer-signature-label">SIGNED OFF</span>
-    <svg className="signature-art" viewBox="0 0 880 740" role="img" aria-labelledby="signature-title">
+    <svg className="signature-art" viewBox="0 0 887 742" role="img" aria-labelledby="signature-title">
       <title id="signature-title">Jouzia's handwritten signature</title>
       {signaturePaths.map((segment, index) => <motion.path
         key={index}
         d={segment.d}
-        fill="none"
-        stroke="#4D63F6"
-        strokeWidth="8"
+        fill="#3B5BFF"
+        stroke="#3B5BFF"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={{ pathLength: reduceMotion ? 1 : 0, opacity: reduceMotion ? 1 : 0.72 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 1.35, delay: reduceMotion ? 0 : segment.delay, ease }}
+        initial={{
+          pathLength: reduceMotion ? 1 : 0,
+          fillOpacity: reduceMotion ? 1 : 0,
+          opacity: reduceMotion ? 1 : 0.95
+        }}
+        whileInView={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{
+          pathLength: { duration: 1.05, delay: reduceMotion ? 0 : segment.delay, ease },
+          fillOpacity: { duration: 0.45, delay: reduceMotion ? 0 : segment.delay + 0.72, ease },
+          opacity: { duration: 0.2 }
+        }}
       />)}
-      <motion.circle cx="695" cy="313" r="3.8" fill="#4D63F6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: reduceMotion ? 0 : 2.65, duration: 0.25 }} />
-      <motion.circle cx="526" cy="418" r="3.8" fill="#4D63F6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: reduceMotion ? 0 : 2.7, duration: 0.25 }} />
     </svg>
   </div>;
 }
