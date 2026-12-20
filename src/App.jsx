@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { about, certifications, peakThought, profile, projects as staticProjects, skillRows } from "./data";
 import { supabase } from "./lib";
+import { signaturePaths } from "./signature";
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -356,8 +357,45 @@ function Contact() {
   </section>;
 }
 
+function SignatureSignoff() {
+  const reduceMotion = useReducedMotion();
+  return <div className="footer-signature" aria-label="Handwritten signature">
+    <span className="footer-signature-label">SIGNED OFF</span>
+    <svg className="signature-art" viewBox="0 0 880 740" role="img" aria-labelledby="signature-title">
+      <title id="signature-title">Jouzia's handwritten signature</title>
+      {signaturePaths.map((segment, index) => <motion.path
+        key={index}
+        d={segment.d}
+        fill="none"
+        stroke="#4D63F6"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: reduceMotion ? 1 : 0, opacity: reduceMotion ? 1 : 0.72 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 1.35, delay: reduceMotion ? 0 : segment.delay, ease }}
+      />)}
+      <motion.circle cx="695" cy="313" r="3.8" fill="#4D63F6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: reduceMotion ? 0 : 2.65, duration: 0.25 }} />
+      <motion.circle cx="526" cy="418" r="3.8" fill="#4D63F6" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: reduceMotion ? 0 : 2.7, duration: 0.25 }} />
+    </svg>
+  </div>;
+}
+
 function Footer() {
-  return <footer className="footer"><div className="wrap footer-inner"><div><strong>jouzia<span>.</span></strong><p>AI · Software · Creative Technology</p></div><div className="footer-links"><button className="footer-top" onClick={() => scrollToSection("top")}>BACK TO TOP <ArrowUpRight size={13} /></button><a href={profile.github} target="_blank" rel="noreferrer">GITHUB</a><a href={`mailto:${profile.email}`}>EMAIL</a><a href="/admin">CONTENT STUDIO</a></div><small>© {new Date().getFullYear()} Shaik Jouzia Afreen H</small></div></footer>;
+  return <footer className="footer">
+    <div className="wrap footer-inner">
+      <div><strong>jouzia<span>.</span></strong><p>AI · Software · Creative Technology</p></div>
+      <div className="footer-links">
+        <button className="footer-top" onClick={() => scrollToSection("top")}>BACK TO TOP <ArrowUpRight size={13} /></button>
+        <a href={profile.github} target="_blank" rel="noreferrer">GITHUB</a>
+        <a href={`mailto:${profile.email}`}>EMAIL</a>
+        <a href="/admin">CONTENT STUDIO</a>
+      </div>
+      <small>© {new Date().getFullYear()} Shaik Jouzia Afreen H</small>
+    </div>
+    <SignatureSignoff />
+  </footer>;
 }
 
 export default function App() {
