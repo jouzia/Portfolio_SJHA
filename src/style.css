@@ -20,3 +20,11 @@
 @media(max-width:560px){.admin-editor{padding:18px}.two-fields{grid-template-columns:1fr}.admin-header h1{font-size:42px}.admin-item{grid-template-columns:1fr auto}.admin-thumb{width:100%;height:150px;grid-column:1/-1}.admin-item-copy{grid-column:1}.admin-item-actions{grid-column:2;grid-row:2}.items-head{margin-top:45px}.admin-card{padding:25px}}
 
 .items-head-actions{display:flex;align-items:center;gap:14px}.items-head-actions .admin-secondary{padding:8px 10px;font-size:8px}
+
+
+/* HANDWRITTEN SIGNATURE SIGN-OFF */
+.footer-signature{width:min(440px,82vw);margin:42px auto 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.footer-signature-label{font:9px var(--mono);letter-spacing:.2em;color:#555;text-transform:uppercase}
+.signature-art{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:760px){.footer-inner{grid-template-columns:1fr;gap:22px;align-items:start}.footer-links{flex-wrap:wrap;gap:18px}.footer-signature{margin-top:34px;width:min(360px,84vw)}}
+@media(prefers-reduced-motion:reduce){.signature-art path{transition:none!important}}
