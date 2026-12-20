@@ -377,5 +377,5 @@ export default function App() {
   const { projects, certifications } = usePortfolioContent();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><main><Hero /><About /><Skills /><ProfileWidgets /><Projects projects={projects} /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
+  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><aside className="brand-rail" aria-label="SJAH brand"><img src="/assets/sjah-emblem.webp" alt="" /><span>SJAH</span></aside><main><Hero /><About /><Skills /><ProfileWidgets /><Projects projects={projects} /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
 }
