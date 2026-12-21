@@ -94,17 +94,6 @@ export const projects = [
   },
   {
     id: "llm-routing",
-    title: "CRE-STYLE OFFLINE LLM ROUTING",
-    category: "APPLIED RESEARCH / MODEL ROUTING",
-    status: "PUBLISHED · DEC 2026",
-    description: "A cost–accuracy evaluation of offline LLM routing, including positive-cost sensitivity analysis. The study examines how routing choices trade response quality against inference expenditure and reports uncertainty rather than presenting cost savings as universal.",
-    tags: ["LLM Routing", "Cost–Accuracy", "Embeddings", "Benchmarking", "Sensitivity Analysis"],
-    github: "https://github.com/jouzia/llm-router-transfer-study",
-    live: null,
-    num: "05",
-  },
-  {
-    id: "router-transfer",
     title: "CROSS-BENCHMARK LLM ROUTER TRANSFER",
     category: "APPLIED RESEARCH / EVALUATION",
     status: "EXPERIMENTAL RESULTS",
@@ -112,7 +101,7 @@ export const projects = [
     tags: ["Python", "Ridge Regression", "GPQA", "MMLU-Pro", "Bootstrap Analysis", "Evaluation"],
     github: "https://github.com/jouzia/llm-router-transfer-study",
     live: null,
-    num: "06",
+    num: "05",
   },
   {
     id: "campaign-agent",
@@ -188,7 +177,7 @@ export const research = [
     summary: "An empirical study of cost-aware offline LLM routing, examining quality–cost trade-offs and how positive-cost assumptions affect routing conclusions. The evaluation is framed around measured benchmark conditions and sensitivity analysis.",
     scope: "Results are specific to the tested model pool, benchmark split, cost assumptions and routing configuration.",
     url: "https://zenodo.org/search?q=CRE-Style%20Offline%20LLM%20Routing",
-    repo: "https://github.com/jouzia/llm-router-transfer-study",
+    repo: null,
     tags: ["LLM Routing", "Cost–Accuracy", "Sensitivity Analysis"],
   },
 ];
@@ -220,10 +209,18 @@ export const recognition = [
   },
   {
     id: "techxtra-iot",
-    date: "DATE NOT LISTED",
+    date: "COLLEGE COMPETITION",
     title: "1st Place · IoT Applications Paper Presentation",
     issuer: "TechXtra",
     detail: "First-place recognition for an IoT applications paper presentation.",
+    url: null,
+  },
+  {
+    id: "hackerrank-orchestrate",
+    date: "DECEMBER 2026",
+    title: "HackerRank Orchestrate Challenge Badge",
+    issuer: "HackerRank",
+    detail: "Challenge participation badge associated with the Orchestrate December 2026 build.",
     url: null,
   },
   {
