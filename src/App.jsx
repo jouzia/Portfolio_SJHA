@@ -5,7 +5,7 @@ import {
   ExternalLink, FileCheck2, Github, Globe2, Layers3, Linkedin, Mail, Menu, MoveRight,
   Palette, Send, Sparkles, Terminal, X, Zap
 } from "lucide-react";
-import { about, certifications, peakThought, profile, projects as staticProjects, skillRows } from "./data";
+import { about, certifications, peakThought, profile, projects as staticProjects, recognition, research, skillRows } from "./data";
 import { supabase } from "./lib";
 import ProfileWidgets from "./ProfileWidgets";
 
@@ -93,7 +93,7 @@ function Nav() {
     fn(); window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
-  const links = [["about", "About"], ["skills", "Skills"], ["projects", "Projects"], ["certifications", "Credentials"], ["contact", "Contact"]];
+  const links = [["about", "About"], ["skills", "Skills"], ["research", "Research"], ["projects", "Projects"], ["recognition", "Recognition"], ["certifications", "Credentials"], ["contact", "Contact"]];
   return <>
     <nav className={`nav ${scrolled ? "nav-scrolled" : ""}`} aria-label="Primary navigation">
       <button className="brand brand-button" onClick={() => scrollToSection("top")} aria-label="Back to top"><img className="brand-emblem" src="/assets/sjah-emblem.webp" alt="" /><span className="brand-wordmark">SJAH<span>.</span></span></button>
@@ -224,16 +224,56 @@ function Skills() {
   </section>;
 }
 
+function Research() {
+  return <section className="research section" id="research">
+    <div className="wrap wide">
+      <SectionMarker number="04">RESEARCH / PUBLICATIONS</SectionMarker>
+      <Reveal><div className="section-title-line"><h2>Evidence, <span>not assumptions.</span></h2><p>Published work and empirical studies. Each entry states what was tested — and what the results do not establish.</p></div></Reveal>
+      <div className="research-grid">
+        {research.map((item, i) => <Reveal key={item.id} delay={i * 0.06}>
+          <article className="research-card">
+            <div className="research-card-top"><span>{item.date}</span><span>0{i + 1}</span></div>
+            <h3>{item.title}</h3>
+            <p className="research-summary">{item.summary}</p>
+            <div className="research-scope"><span>RESEARCH SCOPE</span><p>{item.scope}</p></div>
+            <div className="tag-row">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+            <div className="research-links"><a href={item.url} target="_blank" rel="noreferrer">Publication <ArrowUpRight size={13} /></a><a href={item.repo} target="_blank" rel="noreferrer">Repository <Github size={13} /></a></div>
+          </article>
+        </Reveal>)}
+      </div>
+    </div>
+  </section>;
+}
+
+function Recognition() {
+  return <section className="recognition section" id="recognition">
+    <div className="wrap wide">
+      <SectionMarker number="06">RECOGNITION / RESULTS</SectionMarker>
+      <Reveal><div className="section-title-line"><h2>Work that has <span>earned recognition.</span></h2><p>Selected competition results and assessed credentials, with scores and dates where available.</p></div></Reveal>
+      <div className="recognition-grid">
+        {recognition.map((item, i) => <Reveal key={item.id} delay={i * 0.05}>
+          <article className="recognition-card">
+            <div className="recognition-card-top"><span>{item.date}</span><Sparkles size={15} /></div>
+            <h3>{item.title}</h3>
+            <p className="recognition-issuer">{item.issuer}</p>
+            <p className="recognition-detail">{item.detail}</p>
+            {item.url && <a href={item.url} target="_blank" rel="noreferrer">View evidence <ArrowUpRight size={13} /></a>}
+          </article>
+        </Reveal>)}
+      </div>
+    </div>
+  </section>;
+}
 function ProjectCard({ project, index, onOpen }) {
   return <motion.article className="project-card" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.8, delay: index * 0.06, ease }} whileHover={{ y: -8 }}>
     <div className="project-media">
       <div className="project-browser"><span /><span /><span /><b>{project.live.replace(/^https?:\/\//, "").replace(/\/$/, "")}</b></div>
-      <img className="project-preview-image" src={`https://image.thum.io/get/width/1400/crop/900/${project.live}`} alt={`${project.title} live website preview`} loading="lazy" />
-      <div className="project-preview-fallback"><Globe2 size={24} /><span>LIVE PREVIEW</span></div>
+      {project.live ? <img className="project-preview-image" src={"https://image.thum.io/get/width/1400/crop/900/" + project.live} alt={project.title + " live website preview"} loading="lazy" /> : <div className="project-preview-fallback"><Layers3 size={24} /><span>REPOSITORY / RESEARCH</span></div>}
+      {project.live && <div className="project-preview-fallback"><Globe2 size={24} /><span>LIVE PREVIEW</span></div>}
       <div className="project-media-overlay" />
       <button className="preview-expand" onClick={() => onOpen(project)} aria-label={`Open ${project.title}`}><ArrowUpRight size={18} /></button>
     </div>
-    <div className="project-meta"><span>{project.num}</span><span>{project.category}</span></div>
+    <div className="project-meta"><span>{project.num}</span><span>{project.category}</span></div>{project.status && <div className="project-status">{project.status}</div>}
     <h3>{project.title}</h3>
     <p>{project.description}</p>
     <div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div>
@@ -246,8 +286,8 @@ function ProjectModal({ project, onClose }) {
   return <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
     <motion.div className="project-modal" initial={{ opacity: 0, scale: 0.94, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 30 }} transition={{ duration: 0.45, ease }} onClick={e => e.stopPropagation()}>
       <button className="modal-close" onClick={onClose}><X size={20} /></button>
-      <div className="modal-preview"><img src={`https://image.thum.io/get/width/1800/crop/1100/${project.live}`} alt={`${project.title} live website preview`} /><a className="modal-live" href={project.live} target="_blank" rel="noreferrer">OPEN LIVE SITE <ExternalLink size={14} /></a></div>
-      <div className="modal-body"><div><span className="micro">{project.num} / {project.category}</span><h2>{project.title}</h2><p>{project.description}</p></div><div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div><div className="modal-actions"><a href={project.live} target="_blank" rel="noreferrer">Open live site <ExternalLink size={15} /></a><a href={project.github} target="_blank" rel="noreferrer">View source <Github size={15} /></a></div></div>
+      <div className="modal-preview">{project.live ? <><img src={"https://image.thum.io/get/width/1800/crop/1100/" + project.live} alt={project.title + " live website preview"} /><a className="modal-live" href={project.live} target="_blank" rel="noreferrer">OPEN LIVE SITE <ExternalLink size={14} /></a></> : <div className="modal-project-placeholder"><Layers3 size={34} /><span>{project.category}</span><b>{project.title}</b></div>}</div>
+      <div className="modal-body"><div><span className="micro">{project.num} / {project.category}</span><h2>{project.title}</h2><p>{project.description}</p></div><div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div><div className="modal-actions">{project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live site <ExternalLink size={15} /></a>}<a href={project.github} target="_blank" rel="noreferrer">View source <Github size={15} /></a></div></div>
     </motion.div>
   </motion.div>;
 }
@@ -256,7 +296,7 @@ function Projects({ projects }) {
   const [active, setActive] = useState(null);
   return <section className="projects section" id="projects">
     <div className="wrap wide">
-      <SectionMarker number="03">SELECTED WORK</SectionMarker>
+      <SectionMarker number="05">SELECTED WORK</SectionMarker>
       <Reveal><div className="section-title-line"><h2>Systems I've <span>built.</span></h2><p>Four pieces. No filler. Everything else lives in the repository.</p></div></Reveal>
       <div className="project-grid">{projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} onOpen={setActive} />)}</div>
       <Reveal><div className="repo-banner"><div><span className="micro">THE REST OF THE ARCHIVE</span><h3>Want to see what else I built?</h3></div><a href={profile.github} target="_blank" rel="noreferrer">Browse GitHub <Github size={16} /></a></div></Reveal>
@@ -301,7 +341,7 @@ function Certificates({ certifications }) {
 
   return <section className="certs section" id="certifications">
     <div className="wrap wide">
-      <SectionMarker number="04">CREDENTIAL VAULT</SectionMarker>
+      <SectionMarker number="07">CREDENTIAL VAULT</SectionMarker>
       <Reveal><div className="section-title-line"><h2>Proof, <span>not claims.</span></h2><p>Credentials keep moving. Hover to slow them down, use the arrows to browse, or click a credential to inspect it.</p></div></Reveal>
       <div className="cert-filters">{categories.map(c => <button key={c} className={category === c ? "selected" : ""} onClick={() => setCategory(c)}>{c}</button>)}</div>
     </div>
@@ -325,7 +365,7 @@ function CertModal({ cert, onClose }) {
       <div className="cert-document">
         {cert.image ? <img src={cert.image} alt={`${cert.title} certificate`} /> : <div className="cert-document-fallback"><FileCheck2 size={34} /><p>This credential opens on the issuer platform.</p></div>}
       </div>
-      <a className="cert-open" href={cert.url} target="_blank" rel="noreferrer">Open original credential <ExternalLink size={15} /></a>
+      {cert.url ? <a className="cert-open" href={cert.url} target="_blank" rel="noreferrer">Open original credential <ExternalLink size={15} /></a> : <p className="cert-open-note">Credential record listed; a public verification link is not connected.</p>}
     </motion.div>
   </motion.div>;
 }
@@ -336,18 +376,18 @@ function PeakThought() {
   const blur = useTransform(scrollYProgress, [0.15, 0.45, 0.7], [14, 0, 2]);
   const opacity = useTransform(scrollYProgress, [0.12, 0.35, 0.75], [0.25, 1, 1]);
   const scale = useTransform(scrollYProgress, [0.15, 0.5], [0.92, 1]);
-  return <section ref={ref} className="peak section"><div className="peak-bg" /><div className="wrap"><SectionMarker number="05">PEAK THOUGHT</SectionMarker><div className="peak-center"><motion.p style={{ filter: useTransform(blur, v => `blur(${v}px)`), opacity, scale }}>{peakThought}</motion.p><span>THE THING I KEEP COMING BACK TO</span></div></div></section>;
+  return <section ref={ref} className="peak section"><div className="peak-bg" /><div className="wrap"><SectionMarker number="08">PEAK THOUGHT</SectionMarker><div className="peak-center"><motion.p style={{ filter: useTransform(blur, v => `blur(${v}px)`), opacity, scale }}>{peakThought}</motion.p><span>THE THING I KEEP COMING BACK TO</span></div></div></section>;
 }
 
 function Contact() {
   return <section className="contact section" id="contact">
     <div className="contact-glow" />
     <div className="wrap wide">
-      <SectionMarker number="06">LET'S BUILD</SectionMarker>
+      <SectionMarker number="09">LET'S BUILD</SectionMarker>
       <div className="contact-grid">
         <div className="contact-copy"><Reveal><h2>Have something<br /><span>worth building?</span></h2></Reveal><Reveal delay={.08}><p>Opportunities, collaborations, interesting problems, internships, or a genuinely good idea — send it over.</p></Reveal><div className="contact-direct"><a href={`mailto:${profile.email}`}><Mail size={17} />{profile.email}</a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} />github.com/jouzia</a></div></div>
         <Reveal delay={.1}><form className="contact-form" action="https://formsubmit.co/jouziaafreenh@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New portfolio message — Jouzia" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_next" value="https://jouziaportfolio.vercel.app/#contact" />
+          <input type="hidden" name="_subject" value="New portfolio message — Jouzia" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_next" value="https://portfolio-sjha.vercel.app/#contact" />
           <label><span>YOUR EMAIL</span><input required type="email" name="email" placeholder="you@company.com" /></label>
           <label><span>MESSAGE</span><textarea required name="message" rows="6" placeholder="Tell me what you're building..."></textarea></label>
           <button type="submit">SEND MESSAGE <Send size={15} /></button>
@@ -377,5 +417,5 @@ export default function App() {
   const { projects, certifications } = usePortfolioContent();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><aside className="brand-rail" aria-label="SJAH brand"><img src="/assets/sjah-emblem.webp" alt="" /><span>SJAH</span></aside><main><Hero /><About /><Skills /><ProfileWidgets /><Projects projects={projects} /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
+  return <div className="app"><motion.div className="progress" style={{ scaleX: progress }} /><Nav /><aside className="brand-rail" aria-label="SJAH brand"><img src="/assets/sjah-emblem.webp" alt="" /><span>SJAH</span></aside><main><Hero /><About /><Skills /><ProfileWidgets /><Research /><Projects projects={projects} /><Recognition /><Certificates certifications={certifications} /><PeakThought /><Contact /></main><Footer /></div>;
 }
