@@ -2,7 +2,7 @@
 
 > A cinematic, recruiter-focused developer portfolio built to showcase software, AI, creative technology, projects, credentials, and technical growth through an interactive experience.
 
-[Live Portfolio](https://jouziaportfolio.vercel.app/) · [GitHub](https://github.com/jouzia/Portfolio_SJHA)
+[Live Portfolio](https://portfolio-sjha.vercel.app/) · [GitHub](https://github.com/jouzia/Portfolio_SJHA)
 
 ---
 
@@ -19,6 +19,8 @@ The public experience focuses on:
 - Categorized certificate displays
 - Live project previews
 - Focused credential interactions
+- Research and publication summaries with explicit scope notes
+- Selected competition results and assessed achievements
 - Responsive recruiter-friendly presentation
 - A private content management system for maintaining projects and certificates
 
@@ -45,11 +47,11 @@ Personal and professional information is revealed through the experience rather 
 
 The section focuses on:
 
-- Technical identity
-- Development interests
-- AI and emerging technology
-- Creative technology
-- Builder mindset
+- AI engineering and applied research
+- Software development and system design
+- BCA education at St. Joseph’s College of Arts & Science (Autonomous), Cuddalore
+- Current CGPA and expected completion
+- Creative technology and the SJAH visual identity
 
 ### Skills
 
@@ -75,6 +77,14 @@ Each project can contain:
 Project imagery can expand into a larger focused state when interacted with.
 
 Additional projects remain available through GitHub.
+
+### Research and publications
+
+Published studies and empirical work are presented with links to their records and code where available. Each entry includes a short summary and an explicit scope/limitations note so that model sensitivity, benchmark-specific results, and experimental validation are not conflated.
+
+### Recognition
+
+Selected hackathon results, academic competition placements, and assessed programme scores are listed separately from the credential gallery.
 
 ### Certificates
 
@@ -482,6 +492,9 @@ The Content Studio allows future projects and certificates to be added without r
 * [x] Live project links
 * [x] GitHub project links
 * [x] Project image previews
+* [x] Research and publication showcase
+* [x] Recognition and achievement showcase
+* [x] Animated 3D GitHub contribution city
 * [x] Interactive project focus states
 * [x] Categorized certificates
 * [x] Animated certificate showcase
@@ -526,11 +539,11 @@ The goal is to let a recruiter understand **who I am, what I build, what I know,
 
 **Shaik Jouzia Afreen H**
 
-BCA Student · Full-Stack Developer · AI Enthusiast · Creative Technology Builder
+BCA Student · AI Engineer · Applied AI Research · Software Systems
 
 ### Portfolio
 
-[https://jouziaportfolio.vercel.app/](https://jouziaportfolio.vercel.app/)
+[https://portfolio-sjha.vercel.app/](https://portfolio-sjha.vercel.app/)
 
 ### GitHub
 
