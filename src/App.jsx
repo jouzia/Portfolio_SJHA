@@ -237,7 +237,7 @@ function Research() {
             <p className="research-summary">{item.summary}</p>
             <div className="research-scope"><span>RESEARCH SCOPE</span><p>{item.scope}</p></div>
             <div className="tag-row">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-            <div className="research-links"><a href={item.url} target="_blank" rel="noreferrer">Publication <ArrowUpRight size={13} /></a><a href={item.repo} target="_blank" rel="noreferrer">Repository <Github size={13} /></a></div>
+            <div className="research-links"><a href={item.url} target="_blank" rel="noreferrer">Publication <ArrowUpRight size={13} /></a>{item.repo && <a href={item.repo} target="_blank" rel="noreferrer">Repository <Github size={13} /></a>}</div>
           </article>
         </Reveal>)}
       </div>
@@ -277,7 +277,7 @@ function ProjectCard({ project, index, onOpen }) {
     <h3>{project.title}</h3>
     <p>{project.description}</p>
     <div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div>
-    <div className="project-links"><a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a><button onClick={() => onOpen(project)}>Inspect <MoveRight size={14} /></button></div>
+    <div className="project-links">{project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>}<button onClick={() => onOpen(project)}>Inspect <MoveRight size={14} /></button></div>
   </motion.article>;
 }
 
@@ -287,7 +287,7 @@ function ProjectModal({ project, onClose }) {
     <motion.div className="project-modal" initial={{ opacity: 0, scale: 0.94, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 30 }} transition={{ duration: 0.45, ease }} onClick={e => e.stopPropagation()}>
       <button className="modal-close" onClick={onClose}><X size={20} /></button>
       <div className="modal-preview">{project.live ? <><img src={"https://image.thum.io/get/width/1800/crop/1100/" + project.live} alt={project.title + " live website preview"} /><a className="modal-live" href={project.live} target="_blank" rel="noreferrer">OPEN LIVE SITE <ExternalLink size={14} /></a></> : <div className="modal-project-placeholder"><Layers3 size={34} /><span>{project.category}</span><b>{project.title}</b></div>}</div>
-      <div className="modal-body"><div><span className="micro">{project.num} / {project.category}</span><h2>{project.title}</h2><p>{project.description}</p></div><div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div><div className="modal-actions">{project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live site <ExternalLink size={15} /></a>}<a href={project.github} target="_blank" rel="noreferrer">View source <Github size={15} /></a></div></div>
+      <div className="modal-body"><div><span className="micro">{project.num} / {project.category}</span><h2>{project.title}</h2><p>{project.description}</p></div><div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div><div className="modal-actions">{project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live site <ExternalLink size={15} /></a>}{project.github && <a href={project.github} target="_blank" rel="noreferrer">View source <Github size={15} /></a>}</div></div>
     </motion.div>
   </motion.div>;
 }
