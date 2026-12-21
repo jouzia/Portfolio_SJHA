@@ -11,7 +11,6 @@ const setupItems = [
   ["WakaTime Weekly Radar", "Connect a WakaTime API key to show verified coding time.", Timer],
   ["Spotify Live Vinyl", "Spotify OAuth is required for live track metadata.", Radio],
   ["Commit Streak Flame", "Accurate streak data requires authenticated contribution access.", Flame],
-  ["3D Contribution Skyline", "GitHub contribution history needs an authenticated data source before this can be rendered accurately.", Github],
 ];
 
 function timeAgo(value) {
@@ -138,6 +137,11 @@ export default function ProfileWidgets() {
         <WidgetCard title="Coding Rhythm Histogram" eyebrow="14 / PUBLIC ACTIVITY">
           <div className="rhythm-chart">{days.map((day, i) => <div key={day}><span style={{ height: (10 + (rhythm[i] / maxRhythm) * 58) + "px" }} /><small>{day}</small></div>)}</div>
           <p className="widget-foot">Public GitHub events by weekday · not a measure of hours worked.</p>
+        </WidgetCard>
+
+        <WidgetCard title="3D Contribution City" eyebrow="20 / ANIMATED GITHUB ACTIVITY">
+          <img className="city-widget-image" src="https://raw.githubusercontent.com/jouzia/jouzia/main/profile-3d-contrib/profile-green-animate.svg" alt="Animated midnight-blue and cyan 3D GitHub contribution city" loading="lazy" />
+          <a className="widget-link" href="https://github.com/jouzia/jouzia/blob/main/profile-3d-contrib/profile-green-animate.svg" target="_blank" rel="noreferrer">OPEN CONTRIBUTION CITY <ArrowUpRight size={13} /></a>
         </WidgetCard>
 
         <WidgetCard title="Contribution Snake" eyebrow="19 / GITHUB ACTIVITY">
