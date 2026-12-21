@@ -123,7 +123,7 @@ export default function ProfileWidgets() {
         </WidgetCard>
 
         <WidgetCard title="Split-Flap Departure Board" eyebrow="10 / WORK QUEUE" wide>
-          <div className="departure-board"><div><b>RAG ROBUSTNESS</b><span>EMPIRICAL STUDY</span><strong>ONGOING</strong></div><div><b>LLM ROUTING</b><span>TRANSFER EVALUATION</span><strong>RESEARCH</strong></div><div><b>WASTE HEAT → WATER</b><span>MODELLING FRAMEWORK</span><strong>ONGOING</strong></div></div>
+          <div className="departure-board"><div><b>RAG ROBUSTNESS</b><span>APPENDED-CONTEXT STUDY</span><strong>PUBLISHED</strong></div><div><b>LLM ROUTING</b><span>COST–ACCURACY EVALUATION</span><strong>PUBLISHED</strong></div><div><b>WASTE HEAT → WATER</b><span>DCMD MODEL SENSITIVITY</span><strong>PUBLISHED</strong></div><div><b>CAMPAIGN AGENT</b><span>EVIDENCE-GROUNDED PLANNER</span><strong>BUILDING</strong></div></div>
         </WidgetCard>
 
         <WidgetCard title="Hex Skill Radar" eyebrow="11 / FOCUS AREAS">
