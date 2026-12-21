@@ -129,7 +129,7 @@ function Hero() {
       <Reveal delay={0.32}><div className="hero-actions"><button onClick={() => scrollToSection("projects")} className="solid-link">Explore the work <ArrowDown size={15} /></button><button onClick={() => scrollToSection("contact")} className="text-link">Let's connect <ArrowUpRight size={15} /></button></div></Reveal>
     </motion.div>
     <div className="hero-side">SCROLL TO EXPLORE <span>↓</span></div>
-    <div className="hero-count">01 / 07</div>
+    <div className="hero-count">01 / 09</div>
   </section>;
 }
 
@@ -297,7 +297,7 @@ function Projects({ projects }) {
   return <section className="projects section" id="projects">
     <div className="wrap wide">
       <SectionMarker number="05">SELECTED WORK</SectionMarker>
-      <Reveal><div className="section-title-line"><h2>Systems I've <span>built.</span></h2><p>Four pieces. No filler. Everything else lives in the repository.</p></div></Reveal>
+      <Reveal><div className="section-title-line"><h2>Systems I've <span>built.</span></h2><p>A focused selection across AI systems, applied research, backend engineering and collaborative software.</p></div></Reveal>
       <div className="project-grid">{projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} onOpen={setActive} />)}</div>
       <Reveal><div className="repo-banner"><div><span className="micro">THE REST OF THE ARCHIVE</span><h3>Want to see what else I built?</h3></div><a href={profile.github} target="_blank" rel="noreferrer">Browse GitHub <Github size={16} /></a></div></Reveal>
     </div>
