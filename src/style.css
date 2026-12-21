@@ -34,3 +34,32 @@
 @media(max-width:900px){.brand-rail{right:7px;opacity:.55}.brand-rail img{width:34px;height:34px}}
 @media(max-width:620px){.brand-rail{display:none}}
 .workbench-widget-image{display:block;width:100%;max-height:96px;object-fit:contain;object-position:center;margin:-8px auto 0}.snake-widget-image{display:block;width:100%;height:72px;object-fit:contain;object-position:center;background:#090d13;border:1px solid rgba(148,163,184,.1);margin-bottom:10px}.mini-bento{grid-template-columns:repeat(4,1fr)}@media(max-width:620px){.mini-bento{grid-template-columns:repeat(2,1fr)}}
+
+/* Portfolio refresh — research, recognition and verified project status */
+.project-status{margin:-8px 0 8px;color:#8aa9d7;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+.modal-project-placeholder{min-height:340px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center;background:radial-gradient(circle at 50% 42%,rgba(37,99,235,.16),transparent 48%),linear-gradient(145deg,#101827,#080b12);color:#8ea5c8}
+.modal-project-placeholder span{font:9px var(--mono);letter-spacing:.14em;color:#7f9bc5}
+.modal-project-placeholder b{font-size:clamp(22px,4vw,34px);max-width:540px;line-height:1.1;color:#e7eefb}
+.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.research-card,.recognition-card{height:100%;min-height:100%;padding:24px;background:linear-gradient(150deg,rgba(16,24,39,.96),rgba(9,12,19,.98));border:1px solid rgba(117,145,184,.18);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.research-card:before,.recognition-card:before{content:'';position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(to bottom,#2563eb,#22d3ee,transparent);opacity:.8}
+.research-card-top,.recognition-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#7f9bc5;font:8px var(--mono);letter-spacing:.1em}
+.research-card-top span:last-child{color:#3b82f6}
+.research-card h3,.recognition-card h3{font-size:19px;line-height:1.24;letter-spacing:-.035em;margin:2px 0;color:#e8eef8}
+.research-summary,.recognition-detail{color:#9aa8bc;font-size:12px;line-height:1.75;margin:0}
+.research-scope{padding:12px;background:rgba(4,9,18,.6);border:1px solid rgba(117,145,184,.12);margin-top:auto}
+.research-scope span{font:8px var(--mono);letter-spacing:.12em;color:#22b8d4}
+.research-scope p{font-size:10px;line-height:1.65;color:#7f8da3;margin:7px 0 0}
+.research-card .tag-row{margin-top:0}
+.research-links{display:flex;gap:18px;align-items:center;padding-top:8px;border-top:1px solid rgba(117,145,184,.13)}
+.research-links a,.recognition-card>a{display:inline-flex;align-items:center;gap:6px;color:#7dd3fc;font:9px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.research-links a:hover,.recognition-card>a:hover{color:#fff}
+.recognition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.recognition-card{min-height:230px}
+.recognition-card-top svg{color:#c49b5b}
+.recognition-card h3{margin:4px 0 0}
+.recognition-issuer{font:9px var(--mono);letter-spacing:.06em;color:#c49b5b;margin:0;text-transform:uppercase;line-height:1.6}
+.recognition-card>a{margin-top:auto}
+.cert-open-note{margin:12px 0 0;color:#7b8ba3;font:9px var(--mono);line-height:1.6;letter-spacing:.03em}
+@media(max-width:1050px){.research-grid,.recognition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.research-grid,.recognition-grid{grid-template-columns:1fr}.research-card,.recognition-card{padding:20px}.modal-project-placeholder{min-height:260px}}
