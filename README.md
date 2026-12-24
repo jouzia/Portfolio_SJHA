@@ -63,6 +63,18 @@ Skills continuously move through the section, creating a living technology wall 
 
 The portfolio highlights a curated selection of the strongest projects instead of overwhelming visitors with a long project list.
 
+The current showcase includes **13 selected projects** across AI systems, applied research, software engineering and accessibility:
+
+- Bud AI and OpenEnv — educational multi-agent assistant and stateful agent environment
+- DCMD waste-heat/water, RAG retrieval robustness and cross-benchmark LLM routing — published and empirical research
+- Evidence-Grounded Campaign Decision Agent, AuditFlow AI, Pulse AI and Web Perception MCP — decision systems, audit workflows and infrastructure prototypes
+- Cineflex — live hybrid recommendation application
+- SignBridge — privacy-first sign-language translation team project
+- VayuShield — real-time air-quality and household advisory application
+- AARE — exploratory ARC-style reasoning research
+
+Project status labels distinguish live applications, published research, engineering prototypes and exploratory work. Concept-only projects are not presented as finished products.
+
 Each project can contain:
 
 - Project title
