@@ -249,7 +249,7 @@ function Recognition() {
   return <section className="recognition section" id="recognition">
     <div className="wrap wide">
       <SectionMarker number="06">RECOGNITION / RESULTS</SectionMarker>
-      <Reveal><div className="section-title-line"><h2>Work that has <span>earned recognition.</span></h2><p>Selected competition results and assessed credentials, with scores and dates where available.</p></div></Reveal>
+      <Reveal><div className="section-title-line"><h2>Recognition, <span>participation & progress.</span></h2><p>Prize results, competition placements and confirmed programme participation — clearly distinguished from submissions and ongoing work.</p></div></Reveal>
       <div className="recognition-grid">
         {recognition.map((item, i) => <Reveal key={item.id} delay={i * 0.05}>
           <article className="recognition-card">
