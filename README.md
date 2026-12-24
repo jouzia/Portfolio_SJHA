@@ -8,6 +8,8 @@
 
 ## Overview
 
+**Content last reviewed: 24 December 2026.**
+
 **Shaik Jouzia Afreen H** This portfolio is a motion-driven personal portfolio designed to feel more like an interactive product experience than a traditional resume website.
 
 The public experience focuses on:
@@ -96,7 +98,7 @@ Published studies and empirical work are presented with links to their records a
 
 ### Recognition
 
-Selected hackathon results, academic competition placements, and assessed programme scores are listed separately from the credential gallery.
+Selected hackathon results, academic competition placements, confirmed hackathon submissions and assessed programme scores are listed separately from the credential gallery. Participation is never presented as a prize. Recent verified additions include the McKinsey.org Forward Program completion and Credly badge, Simplilearn Machine Learning Using Python completion, and Bud AI submissions across Devpost events.
 
 ### Certificates
 
