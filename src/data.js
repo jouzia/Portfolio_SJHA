@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/jouzia",
   linkedin: "",
   resume: "https://drive.google.com/file/d/1fDKhJOFV3OXMgudhoVGA3U0IfcOEgThi/view?usp=sharing",
-  updated: "21 DECEMBER 2026",
+  updated: "24 DECEMBER 2026",
 };
 
 export const about = [
@@ -53,7 +53,7 @@ export const projects = [
     title: "BUD AI",
     category: "AI / MULTI-AGENT EDUCATION",
     status: "HACKATHON PRIZE WINNER",
-    description: "An exploratory multi-agent educational assistant prototype with intent routing, specialized tutor agents, adaptive study interactions and a stateful study environment. Bud AI received a prize in Devpost’s Build, Demo, and Take Home a Working AI Support Bot challenge.",
+    description: "An exploratory multi-agent educational assistant prototype with intent routing, specialized tutor agents, adaptive study interactions and a stateful study environment. Bud AI received a prize in Devpost’s Build, Demo, and Take Home a Working AI Support Bot challenge, and was subsequently submitted to DevFest Hackathon 2026, STEM2Connect AI Hackathon 2026, PayPal AI Hackathon and Code for Humanity.",
     tags: ["Next.js", "React", "Python", "Gemini", "LangChain", "Multi-Agent"],
     github: "https://github.com/jouzia/Bud-AI",
     live: null,
@@ -224,6 +224,14 @@ export const recognition = [
     url: null,
   },
   {
+    id: "devpost-submissions",
+    date: "NOV–DECEMBER 2026",
+    title: "Bud AI — Multi-Hackathon Submissions",
+    issuer: "Devpost · Selected participation",
+    detail: "Submission confirmations recorded for DevFest Hackathon 2026, STEM2Connect AI Hackathon 2026, PayPal AI Hackathon 2026 and Code for Humanity. These are participation records, not additional prize claims.",
+    url: "https://devpost.com/software/bud-ai-4anuxk",
+  },
+  {
     id: "startup-plan",
     date: "02 AUGUST 2024",
     title: "3rd Place · Start-up Business Plan",
@@ -237,6 +245,8 @@ const drive = (id) => `https://drive.google.com/file/d/${id}/preview`;
 const driveImage = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
 
 export const certifications = [
+  { id: "mckinsey-forward", title: "McKinsey.org Forward Program", issuer: "McKinsey.org · Credly", date: "2026-12", category: "Professional Development", url: null, description: "Completed the online learning programme; Credly issued the official digital badge on 11 December 2026. Public badge URL to be added after the badge is accepted and published." },
+  { id: "simplilearn-ml-python", title: "Machine Learning Using Python", issuer: "Simplilearn SkillUp", date: "2026-12", category: "AI & Machine Learning", url: null, description: "Course completion confirmed by Simplilearn email on 15 December 2026." },
   { id: "nptel-cloud", title: "Cloud Computing — Elite + Gold (90%)", issuer: "NPTEL", date: "2026-10", category: "Cloud & Systems", url: null, description: "Elite + Gold certificate; 90% overall score." },
   { id: "nasscom-dsa", title: "Data Science & Analytics — Gold (86%)", issuer: "NASSCOM", date: "2026-03", category: "Data", url: null, description: "Gold-level result; 86% overall score." },
   { id: "ml-python", title: "Machine Learning Using Python", issuer: "Simplilearn", date: "2026-12", category: "AI", url: null },
